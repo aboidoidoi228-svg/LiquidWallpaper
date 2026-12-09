@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="liquid_bg">#0B1020</color>
-    <color name="liquid_surface">#161E35</color>
-    <color name="liquid_accent">#5AE2FF</color>
-    <color name="liquid_accent_secondary">#9B7BFF</color>
-    <color name="liquid_text_primary">#F4F7FF</color>
-    <color name="liquid_text_secondary">#9BA9C9</color>
+    <color name="liquid_bg">#080C18</color>
+    <color name="liquid_surface">#141C30</color>
+    <color name="liquid_accent">#6BE8FF</color>
+    <color name="liquid_accent_deep">#3AC3FF</color>
+    <color name="liquid_accent_secondary">#A288FF</color>
+    <color name="liquid_pink">#FF7EB6</color>
+    <color name="liquid_text_primary">#F5F8FF</color>
+    <color name="liquid_text_secondary">#9FB0CF</color>
+    <color name="liquid_text_muted">#6E7F9E</color>
 </resources>
