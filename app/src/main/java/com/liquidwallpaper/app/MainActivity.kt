@@ -615,38 +615,43 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openLiveWallpaperPicker() {
-        handler.removeCallbacks(saveParamsRunnable)
-        storage.saveParams(params)
-        handler.removeCallbacks(saveMaskRunnable)
-        persistMaskNow()
+    handler.removeCallbacks(saveParamsRunnable)
+    storage.saveParams(params)
+    handler.removeCallbacks(saveMaskRunnable)
+    persistMaskNow()
 
-        val component = ComponentName(this, LiquidWallpaperService::class.java)
-        val direct = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-            putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, component)
+    val chooser = Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)
+    val chooserOpened = runCatching {
+        startActivity(chooser)
+        true
+    }.getOrDefault(false)
+
+    if (!chooserOpened) {
+        val component = ComponentName(
+            this,
+            LiquidWallpaperService::class.java
+        )
+        val direct = Intent(
+            WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER
+        ).apply {
+            putExtra(
+                WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                component
+            )
         }
-        val opened = runCatching { startActivity(direct); true }.getOrDefault(false)
+
+        val opened = runCatching {
+            startActivity(direct)
+            true
+        }.getOrDefault(false)
+
         if (!opened) {
-            val chooser = Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)
-            val chooserOpened = runCatching { startActivity(chooser); true }.getOrDefault(false)
-            if (!chooserOpened) {
-                toast("请到「设置 > 桌面与锁屏 > 动态壁纸」选择「液态壁纸 · 捏捏乐」")
-                return
-            }
-        }
-        if (isColorOs()) {
-            toast("ColorOS 提示：选择「液态壁纸 · 捏捏乐」后，桌面与锁屏均可摇晃/触摸")
-        } else {
-            toast("选择「液态壁纸 · 捏捏乐」后即可在桌面与锁屏体验")
+            toast("Не удалось открыть выбор живых обоев")
+            return
         }
     }
 
-    private fun isColorOs(): Boolean {
-        val brand = (Build.BRAND + " " + Build.MANUFACTURER).lowercase(Locale.ROOT)
-        return brand.contains("oppo") || brand.contains("oneplus") || brand.contains("realme")
-    }
-
-    private fun toast(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    toast("Выберите LiquidWallpaper в системном меню")
     }
 
     // --------------------------------------------------------------- lifecycle
