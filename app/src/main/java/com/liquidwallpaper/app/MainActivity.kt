@@ -752,3 +752,4 @@ private fun toast(message: String) {
         android.widget.Toast.LENGTH_LONG
     ).show()
 }
+}
