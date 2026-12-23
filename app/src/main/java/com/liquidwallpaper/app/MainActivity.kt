@@ -614,6 +614,33 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    
+
+    // --------------------------------------------------------------- lifecycle
+
+    override fun onResume() {
+        super.onResume()
+        binding.previewView.onResume()
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(saveParamsRunnable)
+        storage.saveParams(params)
+        handler.removeCallbacks(saveMaskRunnable)
+        persistMaskNow()
+        binding.previewView.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        debugSimReceiver?.let { runCatching { unregisterReceiver(it) } }
+        debugSimReceiver = null
+        handler.removeCallbacksAndMessages(null)
+        binding.previewView.setListener(null)
+        ioExecutor.shutdown()
+        super.onDestroy()
+    }
+    
     private fun openLiveWallpaperPicker() {
     handler.removeCallbacks(saveParamsRunnable)
     storage.saveParams(params)
@@ -654,30 +681,6 @@ class MainActivity : AppCompatActivity() {
     toast("Выберите LiquidWallpaper в системном меню")
     }
 
-    // --------------------------------------------------------------- lifecycle
-
-    override fun onResume() {
-        super.onResume()
-        binding.previewView.onResume()
-    }
-
-    override fun onPause() {
-        handler.removeCallbacks(saveParamsRunnable)
-        storage.saveParams(params)
-        handler.removeCallbacks(saveMaskRunnable)
-        persistMaskNow()
-        binding.previewView.onPause()
-        super.onPause()
-    }
-
-    override fun onDestroy() {
-        debugSimReceiver?.let { runCatching { unregisterReceiver(it) } }
-        debugSimReceiver = null
-        handler.removeCallbacksAndMessages(null)
-        binding.previewView.setListener(null)
-        ioExecutor.shutdown()
-        super.onDestroy()
-    }
 
     // -------------------------------------------------------- debug automation
 
