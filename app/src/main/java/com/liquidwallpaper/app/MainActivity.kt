@@ -745,4 +745,10 @@ class MainActivity : AppCompatActivity() {
             }, i * intervalMs)
         }
     }
+private fun toast(message: String) {
+    android.widget.Toast.makeText(
+        this,
+        message,
+        android.widget.Toast.LENGTH_LONG
+    ).show()
 }
